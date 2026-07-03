@@ -190,6 +190,9 @@ const episodesJson = JSON.stringify(episodes).replace(/</g, '\\u003c');
       return Array.from(candidates).filter((el) => el.offsetParent !== null);
     };
 
+    // Focus trap best-effort fuera del iframe: este listener no puede interceptar
+    // Tab mientras el foco está dentro del documento cross-origin de
+    // youtube-nocookie.com (el evento no burbujea al document padre) — ver PLAYER_SPEC §5.
     const handleTab = (event: KeyboardEvent): void => {
       const focusable = getFocusable();
       if (focusable.length === 0) return;

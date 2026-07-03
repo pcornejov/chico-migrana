@@ -150,6 +150,13 @@ posición ordinal.
   solo entre los elementos focoables internos (botón cerrar, prev, next; el
   iframe cuenta como una parada más ya que es focoable de forma nativa).
   El foco nunca debe escapar hacia el catálogo de fondo.
+  **Nota (QA_SPEC §3):** esta garantía es *best-effort fuera del iframe*. El
+  trap se implementa con un listener de `keydown` en `document`, que no
+  puede interceptar `Tab` mientras el foco ya está dentro del documento del
+  iframe cross-origin de youtube-nocookie.com (el evento no burbujea al
+  `document` padre) — misma limitación que ya se admite arriba para
+  `ArrowLeft`/`ArrowRight`. No es corregible sin control sobre el documento
+  embebido; se acepta como riesgo residual.
 - **Foco inicial al abrir**: el botón cerrar (X), no el iframe. Razones:
   (a) foco dentro de un iframe de terceros tiene comportamiento
   inconsistente entre navegadores/lectores de pantalla, (b) aterrizar en el
