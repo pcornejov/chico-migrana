@@ -1,0 +1,31 @@
+---
+import type { Episode } from '../data/episodes';
+
+interface Props {
+  episode: Episode;
+}
+
+const { episode } = Astro.props;
+---
+
+<div
+  id={`ep-${episode.n}`}
+  tabindex="-1"
+  class="ep-player scroll-mt-8 border-2 border-ink-3 bg-ink-2 p-4"
+>
+  <h3 class="mb-3 font-body text-sm font-bold tracking-[0.08em] text-bone-dim uppercase">
+    Cap. {episode.n} — {episode.title}
+  </h3>
+
+  <div class="aspect-video w-full bg-ink">
+    <iframe
+      class="h-full w-full"
+      src={`https://www.youtube-nocookie.com/embed/${episode.id}`}
+      title={episode.title}
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen
+    ></iframe>
+  </div>
+</div>

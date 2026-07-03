@@ -158,3 +158,11 @@ body {
     rgba(0, 0, 0, 0.35) 2px 4px
   );
 }
+
+/* Highlight temporal al saltar desde una card del catálogo hacia su
+   reproductor (§5 CATALOG_SPEC.md). No es una animación en loop, solo un
+   estado transitorio que se remueve por JS. */
+.ep-target-flash {
+  outline: 3px solid var(--color-cyan-tv);
+  outline-offset: 3px;
+}

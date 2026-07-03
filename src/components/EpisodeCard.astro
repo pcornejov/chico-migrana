@@ -7,13 +7,17 @@ interface Props {
 
 const { episode } = Astro.props;
 
-// Alterna sombra y rotación leve por índice para dar ritmo visual (§5 spec).
+// Alterna sombra y rotación leve por índice para dar ritmo visual (§5 spec base).
 const shadowClass = episode.n % 2 === 0 ? 'shadow-hard-pink' : 'shadow-hard-acid';
 const rotateClass = episode.n % 3 === 0 ? '-rotate-1' : episode.n % 3 === 1 ? 'rotate-1' : 'rotate-0';
+const titleId = `ep-title-${episode.n}`;
 ---
 
-<article
-  class={`group relative border-bone bg-ink-2 p-3 transition-transform hover:translate-x-[3px] hover:translate-y-[3px] hover:border-acid hover:shadow-hard-sm ${shadowClass} ${rotateClass}`}
+<a
+  href={`#ep-${episode.n}`}
+  data-episode-link={episode.n}
+  aria-labelledby={titleId}
+  class={`group relative block border-bone bg-ink-2 p-3 no-underline transition-transform hover:translate-x-[3px] hover:translate-y-[3px] hover:border-acid hover:shadow-hard-sm focus-visible:outline-[3px] focus-visible:outline-cyan-tv focus-visible:outline-offset-[3px] ${shadowClass} ${rotateClass}`}
   style="border-style:solid; border-width:3px;"
 >
   <span
@@ -23,19 +27,70 @@ const rotateClass = episode.n % 3 === 0 ? '-rotate-1' : episode.n % 3 === 1 ? 'r
     #{episode.n}
   </span>
 
-  <h3 class="mb-2 mt-3 font-body text-xl font-extrabold tracking-[-0.01em] text-bone uppercase">
+  <div class="ep-thumb relative aspect-video w-full overflow-hidden bg-ink">
+    <img
+      src={episode.thumb}
+      alt=""
+      loading="lazy"
+      class="ep-thumb-img h-full w-full object-cover"
+      onerror="this.closest('.ep-thumb')?.classList.add('ep-thumb--fallback')"
+    />
+
+    <div class="ep-thumb-fallback scanlines absolute inset-0 bg-ink-2" aria-hidden="true"></div>
+
+    <span
+      aria-hidden="true"
+      class="ep-play pointer-events-none absolute inset-0 m-auto flex h-16 w-16 items-center justify-center rounded-full border-2 border-bone bg-shock shadow-hard-sm transition-transform duration-150 ease-out motion-reduce:transition-none group-hover:scale-[1.15] group-hover:animate-jitter group-focus-visible:scale-[1.15] group-focus-visible:animate-jitter md:h-[72px] md:w-[72px]"
+    >
+      <span class="ep-play-triangle"></span>
+    </span>
+  </div>
+
+  <h3
+    id={titleId}
+    class="mb-1 mt-3 line-clamp-2 font-body text-xl leading-tight font-extrabold tracking-[-0.01em] text-bone uppercase"
+  >
     {episode.title}
   </h3>
+</a>
 
-  <div class="aspect-video w-full bg-ink">
-    <iframe
-      class="h-full w-full"
-      src={`https://www.youtube-nocookie.com/embed/${episode.id}`}
-      title={episode.title}
-      loading="lazy"
-      referrerpolicy="strict-origin-when-cross-origin"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      allowfullscreen
-    ></iframe>
-  </div>
-</article>
+<style>
+  /* Overlay halftone (§2.1 CATALOG_SPEC): ensucia el thumbnail, no lo tiñe de color. */
+  .ep-thumb::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    background-image: radial-gradient(rgba(10, 10, 11, 0.35) 1.2px, transparent 1.3px);
+    background-size: 8px 8px;
+  }
+
+  /* Fallback de carga fallida (§4 CATALOG_SPEC): nunca el ícono roto nativo. */
+  .ep-thumb-fallback {
+    display: none;
+  }
+
+  .ep-thumb--fallback .ep-thumb-img {
+    display: none;
+  }
+
+  .ep-thumb--fallback .ep-thumb-fallback {
+    display: block;
+  }
+
+  .ep-play {
+    z-index: 2;
+  }
+
+  .ep-play-triangle {
+    display: inline-block;
+    width: 0;
+    height: 0;
+    margin-left: 4px;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 16px solid var(--color-bone);
+  }
+</style>

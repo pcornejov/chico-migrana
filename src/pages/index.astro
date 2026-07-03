@@ -2,7 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import EpisodeCard from '../components/EpisodeCard.astro';
+import EpisodePlayer from '../components/EpisodePlayer.astro';
 import { episodes } from '../data/episodes';
+
+// Orden ascendente por número de capítulo, siempre (§1 CATALOG_SPEC).
+const sortedEpisodes = [...episodes].sort((a, b) => a.n - b.n);
 ---
 
 <BaseLayout>
@@ -11,20 +15,76 @@ import { episodes } from '../data/episodes';
   <main>
     <section id="capitulos" class="mx-auto max-w-6xl px-6 py-20">
       <h2
-        class="mb-2 font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-[0.95] text-shock uppercase"
+        class="mb-8 font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-[0.95] text-shock uppercase"
       >
         Capítulos
       </h2>
+
+      <p class="mb-3 font-body text-xs font-bold tracking-[0.12em] text-cyan-tv uppercase">
+        Sobre la serie
+      </p>
       <p class="mb-12 max-w-2xl font-body text-bone-dim">
-        Todos los capítulos disponibles de Chico Migraña, embebidos directo
-        desde YouTube (modo privado / nocookie). Dale play y sufre con él.
+        Migraine Boy nació como tira de cómic underground de Greg Fiering,
+        parte diagnóstico y parte chiste privado sobre lo insoportable que es
+        seguir vivo. MTV Latinoamérica la animó en los 90 y la programó de
+        madrugada, justo cuando nadie con criterio debería seguir despierto
+        para verla. Once capítulos de humor negro y nihilismo de bolsillo,
+        rescatados de una señal de cable que ya ni existe.
       </p>
 
-      <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-        {episodes.map((episode) => <EpisodeCard episode={episode} />)}
+      <div class="mb-12 border-t-2 border-dashed border-ink-3"></div>
+
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 xl:grid-cols-4">
+        {sortedEpisodes.map((episode) => <EpisodeCard episode={episode} />)}
+      </div>
+
+      <div class="mt-20">
+        <p class="mb-6 font-body text-xs font-bold tracking-[0.12em] text-cyan-tv uppercase">
+          Reproductor · todos los capítulos
+        </p>
+        <div class="space-y-8">
+          {sortedEpisodes.map((episode) => <EpisodePlayer episode={episode} />)}
+        </div>
       </div>
     </section>
   </main>
+
+  <script>
+    // Click en una card de catálogo -> scroll + foco real al iframe destino
+    // (§5 CATALOG_SPEC). Respeta prefers-reduced-motion (salto instantáneo).
+    const reduceMotion = () =>
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function focusEpisode(id: string) {
+      const target = document.getElementById(id);
+      if (!target) return;
+
+      target.scrollIntoView({
+        behavior: reduceMotion() ? 'auto' : 'smooth',
+        block: 'start',
+      });
+
+      const iframe = target.querySelector('iframe');
+      const focusTarget = iframe ?? target;
+      if (focusTarget instanceof HTMLElement) {
+        focusTarget.focus({ preventScroll: true });
+      }
+
+      target.classList.add('ep-target-flash');
+      window.setTimeout(() => target.classList.remove('ep-target-flash'), 1200);
+    }
+
+    document.querySelectorAll<HTMLAnchorElement>('a[data-episode-link]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const href = link.getAttribute('href') || '';
+        const id = href.slice(1);
+        if (!id) return;
+        event.preventDefault();
+        focusEpisode(id);
+        history.pushState(null, '', href);
+      });
+    });
+  </script>
 
   <footer class="border-t-4 border-dashed border-ink-3 px-6 py-10 text-center">
     <p class="animate-flicker font-display text-2xl text-shock uppercase">
