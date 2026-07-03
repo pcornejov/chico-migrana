@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import EpisodeCard from '../components/EpisodeCard.astro';
 import EpisodePlayer from '../components/EpisodePlayer.astro';
+import PlayerModal from '../components/PlayerModal.astro';
 import { episodes } from '../data/episodes';
 
 // Orden ascendente por número de capítulo, siempre (§1 CATALOG_SPEC).
@@ -38,7 +39,7 @@ const sortedEpisodes = [...episodes].sort((a, b) => a.n - b.n);
         {sortedEpisodes.map((episode) => <EpisodeCard episode={episode} />)}
       </div>
 
-      <div class="mt-20">
+      <div id="inline-players" class="mt-20">
         <p class="mb-6 font-body text-xs font-bold tracking-[0.12em] text-cyan-tv uppercase">
           Reproductor · todos los capítulos
         </p>
@@ -49,42 +50,7 @@ const sortedEpisodes = [...episodes].sort((a, b) => a.n - b.n);
     </section>
   </main>
 
-  <script>
-    // Click en una card de catálogo -> scroll + foco real al iframe destino
-    // (§5 CATALOG_SPEC). Respeta prefers-reduced-motion (salto instantáneo).
-    const reduceMotion = () =>
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    function focusEpisode(id: string) {
-      const target = document.getElementById(id);
-      if (!target) return;
-
-      target.scrollIntoView({
-        behavior: reduceMotion() ? 'auto' : 'smooth',
-        block: 'start',
-      });
-
-      const iframe = target.querySelector('iframe');
-      const focusTarget = iframe ?? target;
-      if (focusTarget instanceof HTMLElement) {
-        focusTarget.focus({ preventScroll: true });
-      }
-
-      target.classList.add('ep-target-flash');
-      window.setTimeout(() => target.classList.remove('ep-target-flash'), 1200);
-    }
-
-    document.querySelectorAll<HTMLAnchorElement>('a[data-episode-link]').forEach((link) => {
-      link.addEventListener('click', (event) => {
-        const href = link.getAttribute('href') || '';
-        const id = href.slice(1);
-        if (!id) return;
-        event.preventDefault();
-        focusEpisode(id);
-        history.pushState(null, '', href);
-      });
-    });
-  </script>
+  <PlayerModal episodes={sortedEpisodes} />
 
   <footer class="border-t-4 border-dashed border-ink-3 px-6 py-10 text-center">
     <p class="animate-flicker font-display text-2xl text-shock uppercase">
