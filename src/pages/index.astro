@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import EpisodeCard from '../components/EpisodeCard.astro';
 import EpisodePlayer from '../components/EpisodePlayer.astro';
 import PlayerModal from '../components/PlayerModal.astro';
+import Footer from '../components/Footer.astro';
 import { episodes } from '../data/episodes';
 
 // Orden ascendente por número de capítulo, siempre (§1 CATALOG_SPEC).
@@ -11,6 +13,7 @@ const sortedEpisodes = [...episodes].sort((a, b) => a.n - b.n);
 ---
 
 <BaseLayout>
+  <Header />
   <Hero />
 
   <main>
@@ -52,14 +55,5 @@ const sortedEpisodes = [...episodes].sort((a, b) => a.n - b.n);
 
   <PlayerModal episodes={sortedEpisodes} />
 
-  <footer class="border-t-4 border-dashed border-ink-3 px-6 py-10 text-center">
-    <p class="animate-flicker font-display text-2xl text-shock uppercase">
-      Chico Migraña
-    </p>
-    <p class="mx-auto mt-4 max-w-xl font-body text-xs text-bone-dim">
-      Sitio fan no oficial. Chico Migraña (Migraine Boy) es creación de Greg
-      Fiering; emitido originalmente por MTV Latinoamérica en los 90. Este
-      proyecto no tiene fines de lucro ni afiliación con MTV/Paramount.
-    </p>
-  </footer>
+  <Footer />
 </BaseLayout>

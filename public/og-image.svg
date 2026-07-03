@@ -1,0 +1,57 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="1200"
+  height="630"
+  viewBox="0 0 1200 630"
+>
+  <defs>
+    <pattern
+      id="halftone"
+      width="12"
+      height="12"
+      patternUnits="userSpaceOnUse"
+    >
+      <circle cx="6" cy="6" r="2.4" fill="#C6FF00" />
+    </pattern>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="1200" height="630" fill="#0A0A0B" />
+
+  <!-- Halftone tenue cubriendo el fondo -->
+  <rect width="1200" height="630" fill="url(#halftone)" opacity="0.08" />
+
+  <!-- Sticker magenta rotado detrás del texto (mismo lenguaje del Hero) -->
+  <rect
+    x="220"
+    y="205"
+    width="760"
+    height="220"
+    fill="#FF2D95"
+    transform="rotate(-4 600 315)"
+  />
+
+  <!-- Titular -->
+  <text
+    x="600"
+    y="330"
+    text-anchor="middle"
+    font-family="Impact, Arial Narrow, sans-serif"
+    font-weight="900"
+    font-size="120"
+    letter-spacing="-2"
+    fill="#F4F1E9"
+  >CHICO MIGRAÑA</text>
+
+  <!-- Subtítulo -->
+  <text
+    x="600"
+    y="400"
+    text-anchor="middle"
+    font-family="Arial, Helvetica, sans-serif"
+    font-weight="700"
+    font-size="24"
+    letter-spacing="4"
+    fill="#00E5FF"
+  >MTV LATINOAMÉRICA · SERIE DE CULTO 90S</text>
+</svg>

@@ -4,6 +4,14 @@
 <section
   class="scanlines animate-scan relative flex min-h-[80vh] flex-col items-center justify-center overflow-hidden border-b-4 border-acid px-6 py-24 text-center"
 >
+  <!-- Overlay halftone de fondo (§3.1 POLISH_SPEC) — cian tenue, por debajo
+       del sticker y del contenido (que usan z-10). -->
+  <div
+    class="halftone-hero absolute inset-0 pointer-events-none"
+    aria-hidden="true"
+  >
+  </div>
+
   <!-- Sticker de fondo estilo fanzine -->
   <div
     class="absolute h-40 w-64 rotate-[-6deg] bg-shock md:h-56 md:w-96"
@@ -40,6 +48,15 @@
 </section>
 
 <style>
+  /* Overlay halftone de fondo — ver §3.1 POLISH_SPEC.md. Misma utilidad
+     .halftone de global.css pero con tinte cian tenue en vez del ácido por
+     defecto, para no competir con el sticker magenta / CTA ácido. */
+  .halftone-hero {
+    background-image: radial-gradient(currentColor 1.2px, transparent 1.3px);
+    background-size: 6px 6px;
+    color: rgba(0, 229, 255, 0.08);
+  }
+
   /* Glitch cromático — ver §6 DESIGN_SPEC.md */
   .glitch-title {
     position: relative;

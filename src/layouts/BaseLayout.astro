@@ -4,11 +4,17 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
 }
 
 const {
   title = 'Chico Migraña — El sitio no oficial',
   description = 'Sitio fan no oficial dedicado a Chico Migraña (Migraine Boy), la serie animada de culto de MTV Latinoamérica de los 90.',
+  ogTitle = 'CHICO MIGRAÑA — El sitio no oficial',
+  ogDescription = 'La vida es un dolor de cabeza constante. 11 capítulos del dibujo animado de culto de MTV Latinoamérica, rescatados de la señal de cable.',
+  ogImage = 'https://pcornejov.github.io/chico-migrana/og-image.svg',
 } = Astro.props;
 
 // Favicon SVG inline (💢) — ver §7 DESIGN_SPEC.md. Cero requests externos.
@@ -30,6 +36,20 @@ const favicon =
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <title>{title}</title>
+
+    <!-- Meta tags OG / Twitter — ver §4 POLISH_SPEC.md -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Chico Migraña" />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://pcornejov.github.io/chico-migrana/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
+    <meta name="twitter:image" content={ogImage} />
   </head>
   <body class="bg-ink text-bone font-body grain">
     <slot />

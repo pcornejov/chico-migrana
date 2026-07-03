@@ -1,0 +1,23 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+
+<header
+  class="sticky top-0 z-50 h-14 border-b-[3px] border-acid bg-ink sm:h-16"
+>
+  <div class="mx-auto flex h-full max-w-6xl items-center justify-between px-6">
+    <a
+      href={base}
+      class="animate-flicker inline-block rotate-[-2deg] font-display text-lg text-shock uppercase sm:text-xl"
+    >
+      Chico Migraña
+    </a>
+
+    <a
+      href="#capitulos"
+      class="font-body text-xs font-bold tracking-[0.06em] text-bone uppercase underline-offset-4 transition-colors hover:text-acid hover:underline hover:decoration-[3px] sm:text-sm"
+    >
+      Ver capítulos
+    </a>
+  </div>
+</header>
