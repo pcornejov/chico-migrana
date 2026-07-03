@@ -1,0 +1,69 @@
+---
+---
+
+<section
+  class="scanlines animate-scan relative flex min-h-[80vh] flex-col items-center justify-center overflow-hidden border-b-4 border-acid px-6 py-24 text-center"
+>
+  <!-- Sticker de fondo estilo fanzine -->
+  <div
+    class="absolute h-40 w-64 rotate-[-6deg] bg-shock md:h-56 md:w-96"
+    aria-hidden="true"
+  >
+  </div>
+
+  <p
+    class="relative z-10 mb-4 font-body text-xs font-bold tracking-[0.12em] text-cyan-tv uppercase md:text-sm"
+  >
+    MTV Latinoamérica · Serie de culto 90s
+  </p>
+
+  <h1
+    data-text="CHICO MIGRAÑA"
+    class="glitch-title relative z-10 font-display text-[clamp(3.5rem,10vw,8rem)] leading-[0.9] tracking-[-0.01em] text-bone uppercase"
+  >
+    CHICO MIGRAÑA
+  </h1>
+
+  <p
+    class="relative z-10 mt-6 max-w-xl font-body text-base text-bone-dim md:text-lg"
+  >
+    La vida es un dolor de cabeza constante. El sitio no oficial de fans del
+    dibujo animado más jaquecoso de la tele latinoamericana.
+  </p>
+
+  <a
+    href="#capitulos"
+    class="relative z-10 mt-10 inline-block border-2 border-ink bg-acid px-8 py-4 font-body text-base font-bold tracking-[0.06em] text-ink uppercase shadow-hard transition-transform hover:translate-x-[3px] hover:translate-y-[3px] hover:bg-acid-hover hover:shadow-hard-sm"
+  >
+    Ver capítulos
+  </a>
+</section>
+
+<style>
+  /* Glitch cromático — ver §6 DESIGN_SPEC.md */
+  .glitch-title {
+    position: relative;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .glitch-title::before,
+    .glitch-title::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      mix-blend-mode: screen;
+    }
+
+    .glitch-title::before {
+      color: var(--color-shock);
+      animation: glitch 0.9s steps(2, jump-none) infinite;
+      transform: translate(-2px, 0);
+    }
+
+    .glitch-title::after {
+      color: var(--color-cyan-tv);
+      animation: glitch 0.9s steps(2, jump-none) infinite reverse;
+      transform: translate(2px, 0);
+    }
+  }
+</style>

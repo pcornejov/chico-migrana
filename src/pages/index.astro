@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import EpisodeCard from '../components/EpisodeCard.astro';
+import { episodes } from '../data/episodes';
+---
+
+<BaseLayout>
+  <Hero />
+
+  <main>
+    <section id="capitulos" class="mx-auto max-w-6xl px-6 py-20">
+      <h2
+        class="mb-2 font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-[0.95] text-shock uppercase"
+      >
+        Capítulos
+      </h2>
+      <p class="mb-12 max-w-2xl font-body text-bone-dim">
+        Todos los capítulos disponibles de Chico Migraña, embebidos directo
+        desde YouTube (modo privado / nocookie). Dale play y sufre con él.
+      </p>
+
+      <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {episodes.map((episode) => <EpisodeCard episode={episode} />)}
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t-4 border-dashed border-ink-3 px-6 py-10 text-center">
+    <p class="animate-flicker font-display text-2xl text-shock uppercase">
+      Chico Migraña
+    </p>
+    <p class="mx-auto mt-4 max-w-xl font-body text-xs text-bone-dim">
+      Sitio fan no oficial. Chico Migraña (Migraine Boy) es creación de Greg
+      Fiering; emitido originalmente por MTV Latinoamérica en los 90. Este
+      proyecto no tiene fines de lucro ni afiliación con MTV/Paramount.
+    </p>
+  </footer>
+</BaseLayout>

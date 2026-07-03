@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404 — Chico Migraña">
+  <main
+    class="flex min-h-screen flex-col items-center justify-center gap-6 px-6 text-center"
+  >
+    <h1
+      class="font-display text-[clamp(3rem,12vw,7rem)] leading-[0.9] text-shock uppercase"
+    >
+      404
+    </h1>
+    <p class="max-w-md font-body text-lg text-bone-dim">
+      Esta página no existe — ni siquiera con la peor jaqueca la vas a
+      encontrar.
+    </p>
+    <a
+      href={import.meta.env.BASE_URL}
+      class="inline-block border-2 border-ink bg-acid px-8 py-4 font-body text-base font-bold tracking-[0.06em] text-ink uppercase shadow-hard transition-transform hover:translate-x-[3px] hover:translate-y-[3px] hover:bg-acid-hover hover:shadow-hard-sm"
+    >
+      Volver al inicio
+    </a>
+  </main>
+</BaseLayout>
